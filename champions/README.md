@@ -1,5 +1,13 @@
 # ORSTAC Champions
 
+**Read the grade before you download.** These three files are hand-checked examples, not a performance ranking and not a promise of profit. None is grade A. Test on a demo account.
+
+[Test in ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=grades) · [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=demo) · [All bot files](../Bots_XML/)
+
+The Runner home is the stable start. The same site includes a Lab catalog you can open without logging in, a Lab check before a session, and [Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=connect). If a path is not published yet, use the [Runner home](https://bot.orstac.com/?utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=grades) and a demo account.
+
+> **Risk warning.** Trading involves risk and you can lose your stake. Nothing here is financial advice or a promise of profit. ORSTAC does not hold funds. The Deriv link is an affiliate link (no extra cost to you). Payouts on ORSTAC Runner include a 1% fee.
+
 A curated selection of community bots for Deriv Bot (DBot). Each one is described with its logic and its audited risk profile.
 
 > **Audit update (November 2026).** All champions were re-checked with the open-source [ORSTAC Agent](../orstac-agent/) static auditor and by reading their blocks by hand. Earlier descriptions called one bot a "conservative bankroll manager" and described another as fixed-stake. **Both descriptions were wrong:** all three champions change the stake after a result. The descriptions below are corrected. None of the three reaches grade A (no progression plus a session stop). The selection will be reviewed.

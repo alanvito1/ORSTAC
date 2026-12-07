@@ -1,86 +1,86 @@
-# ORSTAC: Open-Source Deriv Trading Bots, Risk Audits and Community
+# ORSTAC
 
-ORSTAC (Open Source Robots and Technical Analyses Community) is a free, open-source collection of about 3,350 Deriv Bot (DBot) XML strategies, a short list of audited "champion" bots, and a read-only toolkit that audits bot risk. Website: [orstac.com](https://orstac.com) · Community: [Telegram](https://t.me/superbinarybots)
+Free Deriv Bot strategies you can read, grade, and test. About 3,350 community XML files, three hand-audited examples, and a read-only toolkit that shows how a bot changes its stake after a loss.
 
-[![Open a free Deriv account](https://img.shields.io/badge/Open%20a%20free%20Deriv%20account-demo%20available-red?style=for-the-badge)](https://t.deriv.link?t=HBNVQ55CN68H) [![Run bots in your browser](https://img.shields.io/badge/ORSTAC%20Runner-run%20bots%20in%20your%20browser-6f42c1?style=for-the-badge)](https://bot.orstac.com)
+[![Stars](https://img.shields.io/github/stars/alanvito1/ORSTAC?style=social)](https://github.com/alanvito1/ORSTAC/stargazers)
+[![License: MIT](https://img.shields.io/github/license/alanvito1/ORSTAC)](LICENSE)
+[![ORSTAC Runner](https://img.shields.io/badge/ORSTAC%20Runner-test%20in%20the%20browser-6f42c1?style=for-the-badge)](https://bot.orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=hero)
 
-## Quick start
+Nothing here promises profit. Synthetic indices have a house edge. Test on a demo account.
 
-1. [Open a free Deriv account](https://t.deriv.link?t=HBNVQ55CN68H). A demo account with virtual funds is available, and an account is needed to run the bots in Deriv Bot.
-2. Download a bot from [`Bots_XML/`](Bots_XML/), the [curated champions](champions/README.md), or the [full index](docs/ROBOTS_INDEX.md).
-3. Load the XML file in [Deriv Bot](https://t.deriv.link?t=HBNVQ55CN68H) and run it on a **demo account first**. Study its behavior before risking real money.
+**Test a strategy in the browser** with [ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=hero). The Runner home is the stable start: you log in on Deriv's own page, ORSTAC never sees your password, and the first contracts run on a demo account.
 
-Prefer not to install anything? Run Lab-tested strategies, or your own bot, straight from the browser with **[ORSTAC Runner](https://bot.orstac.com)**.
+**Need an account to load a bot?** [Open a free Deriv account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=demo) (a demo account with virtual funds is included). This is an affiliate link. ORSTAC may earn a commission at no extra cost to you.
 
-## ORSTAC Runner: run bots in your browser
+**If this helps you study a strategy, [star the repo](https://github.com/alanvito1/ORSTAC/stargazers).** Stars help other people find it from GitHub search.
 
-[ORSTAC Runner](https://bot.orstac.com) is a free web platform that runs bots on your own Deriv account, with safety limits that stay on.
+> **Risk warning.** Trading involves risk and you can lose your stake. Synthetic indices and other derivatives are not suitable for everyone. Nothing here is financial advice or a promise of profit. Test on a demo account. ORSTAC does not hold funds and does not trade for you. Trading services are provided by Deriv. Payouts on ORSTAC Runner include a 1% fee that supports the project.
 
-- **Log in with Deriv.** You type your password on Deriv's own page. ORSTAC never sees it and never holds your funds. Your first contracts always run on a demo account.
-- **Lab catalog.** 70 strategies that passed the ORSTAC Lab (no martingale, a session stop-loss, a low house edge), each with its Lab Score and the live house edge before you start.
-- **My bots.** Build a bot, or import the XML you use in Deriv Bot, with any money management: flat stake, martingale, soft martingale, d'Alembert, Fibonacci or Soros. Each one is explained step by step, with a table of how the stake grows.
-- **Instant Lab check.** 2,000 simulated sessions with your balance, the live payout and your settings: how often a session ends at the stop-loss, the expected cost per 100 contracts and the worst drawdown.
-- **Export.** Download any bot as a Deriv Bot XML or as an ORSTAC file.
+## Find a strategy
 
-No strategy beats the house edge on synthetic indices; the Runner shows that cost instead of hiding it. Payouts on the platform include a 1% fee that supports ORSTAC.
+Do not pick a file because it sits at the top of a folder. Folders in [`Bots_XML/`](Bots_XML/) are buckets by the first character of the filename.
 
-[Open ORSTAC Runner](https://bot.orstac.com) · No Deriv account yet? [Create one free](https://t.deriv.link?t=HBNVQ55CN68H) (demo included).
+1. Read the risk grade before the filename. The open-source auditor grades stake progression and whether the bot stops on its own.
+2. Start with the [hand-audited examples](champions/README.md). Their grades are B, C, and D. None is grade A.
+3. Use the [file index](docs/ROBOTS_INDEX.md) to look up a name. It is an index, not a ranking.
+4. Grade a file yourself with the [ORSTAC Agent](orstac-agent/README.md) before you load it.
 
-> **Risk warning.** Trading involves risk and you can lose your entire stake. Synthetic indices and other derivatives are not suitable for everyone. Nothing here is financial advice or a promise of profit. Test every bot on a demo account first and never trade money you cannot afford to lose. Trading services are provided by Deriv, not by ORSTAC. ORSTAC may earn a commission if you sign up through its links, at no extra cost to you.
+Grades:
 
----
+| Grade | What the auditor found |
+|---|---|
+| **A** | No stake progression, and a session loss limit |
+| **B** | Soft progression, or Soros (stake increases after a win) |
+| **C** | Martingale-style progression, or no session loss limit |
+| **D** | Martingale-style progression and no session loss limit |
+
+ORSTAC does not recommend martingale. A grade describes the file. It is not a forecast.
+
+## Test in the browser
+
+[ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=runner) runs a strategy on your own Deriv account. Your password stays on Deriv. Your funds stay on Deriv. Start on a demo account.
+
+The Runner home is always a valid start. On the same site:
+
+- **Lab catalog.** Strategies that passed a fixed check: flat stake, a session stop, and a lower house edge, each with its Lab score. The catalog can be opened without logging in.
+- **Lab check.** A read of the session before you start: how often a run hits the stop, and what the stake path costs. The check does not promise a result.
+- **[Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=connect).** An MCP server so your own assistant can draft a strategy and open it in the Runner.
+
+If the logged-out catalog, the Lab check, or `/connect` is not published yet, use the [Runner home](https://bot.orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=runner) and a demo account. The same links open those pages once they are up.
+
+To load a file in Deriv Bot instead: download the XML, import it, check the stake and whether the bot stops by itself, and run it on a demo account. A Deriv account is required for that. [Open a free demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=demo) only when you are ready to load a file.
+
+No strategy removes the house edge on synthetic indices. The Runner is there to show that cost.
+
+## Audit a bot
+
+The [ORSTAC Agent](orstac-agent/README.md) is read-only. It reports the market, the contract, how the stake changes after a loss, whether a session loss limit is present, and a grade from A to D. It also computes break-even win rate, position size, and the probability of a losing streak. It never places a trade and never asks for an API token.
+
+Use it from the terminal, as a Python library, or as a local MCP server (`orstac-mcp`) for your own assistant. That local server audits and calculates. It is separate from [Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=connect) on the Runner, which is how a drafted strategy is opened in the browser.
 
 ## What is in this repository
 
 | Folder | Contents |
 |---|---|
-| [`Bots_XML/`](Bots_XML/) | Community Deriv Bot strategies in Blockly XML, grouped by first letter of the file name |
-| [`champions/`](champions/) | Three curated bots with strategy guides and audited risk grades |
-| [`docs/`](docs/) | [Robot index](docs/ROBOTS_INDEX.md), PDFs and spreadsheets for study |
-| [`orstac-agent/`](orstac-agent/) | Open-source, read-only Python toolkit and MCP server: XML auditor, risk math, public Deriv API client. It never trades |
+| [`Bots_XML/`](Bots_XML/) | Community Deriv Bot strategies in Blockly XML, grouped by the first character of the filename |
+| [`champions/`](champions/) | Three hand-audited bots with strategy notes and grades B, C, and D |
+| [`docs/`](docs/) | [File index](docs/ROBOTS_INDEX.md), plus PDFs and spreadsheets for study |
+| [`orstac-agent/`](orstac-agent/) | Read-only Python toolkit and local MCP server |
 
-Why use it:
-- **Transparent:** every strategy is readable Blockly logic that you can inspect before running it.
-- **Risk-aware:** the [ORSTAC Agent](orstac-agent/) grades bots from A to D by stake progression (such as martingale) and by the presence of a session stop-loss.
-- **Community:** contributions and discussion are welcome.
-
-## How to use the bots
-
-1. **Register** a [Deriv account](https://t.deriv.link?t=HBNVQ55CN68H) (demo is free).
-2. **Explore** the [full index of robots](docs/ROBOTS_INDEX.md) and the [champions](champions/README.md).
-3. **Download** the XML file from `Bots_XML/`.
-4. **Load** it in Deriv Bot using the import option.
-5. **Test** on a **demo account**. Check the stake after losses and whether the bot stops by itself.
-6. **Adjust** parameters such as stake, stop loss and take profit, and measure results over a large sample.
-
-## Audit a bot before you run it
-
-The [ORSTAC Agent](orstac-agent/) reports a bot's market, contract type, how the stake changes after a loss, whether it has a session loss limit, and a risk grade (A to D). It also computes break-even win rate, position size and the probability of losing streaks. See [`orstac-agent/README.md`](orstac-agent/README.md) for installation and usage.
+Every strategy is readable Blockly logic. Read it before you run it.
 
 ## Contributing
 
-Contributions are welcome: fixes, documentation and new bots.
+Contributions are welcome: fixes, documentation, and new bots. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- [Contributing guidelines](CONTRIBUTING.md): how to document a bot (timeframe, market, variables, strategy, best configuration).
-- [AI contributing guide](AI_CONTRIBUTING.md): guidance for using AI assistants on this repository.
-
-## Principles
-
-Choose with care. Study the logic, plan your risk management, apply with discipline, measure the results, and repeat. Studying is worth more than any single bot.
-
----
-
-## Ready to try a bot?
-
-[Open a free Deriv account](https://t.deriv.link?t=HBNVQ55CN68H) and test on the demo first, in Deriv Bot or directly in [ORSTAC Runner](https://bot.orstac.com). See also [orstac.com](https://orstac.com).
+A new bot belongs in `Bots_XML/<first character>/`. In the pull request, name the timeframe, the market, the variables a person can change, and the strategy logic. Do not include third-party tokens. Do not claim a profit. Say whether you tested on a demo account. Open a [bot contribution issue](https://github.com/alanvito1/ORSTAC/issues/new/choose) if you want a checklist first.
 
 ## Links
 
-- [Full robot index](docs/ROBOTS_INDEX.md)
-- [orstac.com](https://orstac.com)
+- [ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=links) — test in the browser
+- [Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=connect) — MCP on the Runner
+- [orstac.com](https://orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=site)
+- [File index](docs/ROBOTS_INDEX.md)
 - [Telegram community](https://t.me/superbinarybots)
-- [ORSTAC Runner](https://bot.orstac.com): run bots in your browser
-- [Open a Deriv account](https://t.deriv.link?t=HBNVQ55CN68H) (affiliate link)
+- [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=links) (affiliate link)
 - [License](LICENSE)
-
-*Risk warning: trading involves risk. Never trade with money you cannot afford to lose. Always use a demo account first. Services are offered by Deriv.*
