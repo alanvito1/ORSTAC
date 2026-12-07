@@ -2,17 +2,17 @@
 
 Generated on: 2026-04-23 20:23:15
 
-**This is a file index, not a ranking.** About 3,350 XML files are listed below by filename. A name is not a grade. For hand-checked grades, read the [champions guide](../champions/README.md) (grades B, C, and D; none is grade A). Test on a demo account. Nothing here promises profit.
+**This is a file index, not a ranking.** About 3,350 XML files are listed below by filename. A name is not a grade. For hand-checked grades, read the [examples guide](../champions/README.md) (grades B, C, and D; none is grade A). Test on a demo account.
 
-[Test in ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=index) · [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=demo) · [Bot folders](../Bots_XML/)
+[Test in ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=index) · [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=demo) (affiliate link; ORSTAC may earn a commission at no extra cost to you) · [Bot folders](../Bots_XML/)
 
-The [Runner home](https://bot.orstac.com/?utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=index) is the stable place to test in the browser (demo first). The same site includes a logged-out Lab catalog and a Lab check before a session. Connect your AI is not published yet, so use the Runner home.
+The [Runner home](https://bot.orstac.com/?utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=index) is the stable place to test in the browser (demo first). The same site includes a logged-out Lab catalog, a Lab check before a session, and [Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=connect).
 
-> **Risk warning.** Trading involves risk and you can lose your stake. Nothing here is financial advice or a promise of profit. ORSTAC does not hold funds. The Deriv link is an affiliate link (no extra cost to you). Payouts on ORSTAC Runner include a 1% fee.
+> **Risk warning.** Trading involves risk and you can lose your entire stake. Never trade with money you cannot afford to lose. Nothing here is financial advice or a promise of profit.
 
 ## Hand-audited examples (not a ranking)
 
-These three files were read by hand. The grades and the corrections are in the [champions guide](../champions/README.md).
+These three files were read by hand. The grades and the corrections are in the [examples guide](../champions/README.md).
 
 - [**Safe Profit Pro**](../champions/safe%20profit%20pro.xml) — grade C — [Strategy guide](../champions/strategy_safe_profit_pro.txt)
 - [**Candlestick v2**](../champions/Candlestick%20v2.xml) — grade B — [Strategy guide](../champions/strategy_candlestick_v2.txt)

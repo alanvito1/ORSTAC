@@ -32,6 +32,6 @@ Do not paste API tokens, and do not paste someone else's tokens out of an existi
 Read the grade first. Then test on a demo account. Do not deposit in order to try a file.
 
 - [ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=agent&utm_campaign=orstac&utm_content=explain) opens in the browser and starts on a demo account.
-- [A free Deriv account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=agent&utm_campaign=orstac&utm_content=demo) includes a demo account with virtual funds. This is an affiliate link. ORSTAC may earn a commission at no extra cost to you.
+- [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=agent&utm_campaign=orstac&utm_content=demo) (affiliate link; ORSTAC may earn a commission at no extra cost to you). A demo account with virtual funds is included.
 
 > **Risk warning.** Trading involves risk and you can lose your stake. Nothing here is financial advice or a promise of profit. ORSTAC does not hold funds and does not trade for you.

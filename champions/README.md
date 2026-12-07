@@ -1,12 +1,12 @@
-# ORSTAC Champions
+# Hand-audited examples (formerly "ORSTAC Champions")
 
-**Read the grade before you download.** These three files are hand-checked examples, not a performance ranking and not a promise of profit. None is grade A. Test on a demo account.
+**Read the grade before you download.** These three files are hand-checked examples, not a performance ranking. None is grade A. Test on a demo account.
 
-[Test in ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=grades) · [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=demo) · [All bot files](https://github.com/alanvito1/ORSTAC/tree/master/Bots_XML)
+[Test in ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=grades) · [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=demo) (affiliate link; ORSTAC may earn a commission at no extra cost to you) · [All bot files](https://github.com/alanvito1/ORSTAC/tree/master/Bots_XML)
 
-The Runner home is the stable start. The same site includes a Lab catalog you can open without logging in and a Lab check before a session. Connect your AI is not published yet. Use the [Runner home](https://bot.orstac.com/?utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=grades) and a demo account.
+The Runner home is the stable start. The same site includes a Lab catalog you can open without logging in, a Lab check before a session, and [Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=connect).
 
-> **Risk warning.** Trading involves risk and you can lose your stake. Nothing here is financial advice or a promise of profit. ORSTAC does not hold funds. The Deriv link is an affiliate link (no extra cost to you). Payouts on ORSTAC Runner include a 1% fee.
+> **Risk warning.** Trading involves risk and you can lose your entire stake. Never trade with money you cannot afford to lose. Nothing here is financial advice or a promise of profit.
 
 A curated selection of community bots for Deriv Bot (DBot). Each one is described with its logic and its audited risk profile.
 
@@ -40,6 +40,3 @@ Reproduce the audit with `orstac-agent audit "champions/<file>.xml"`.
 - **What it actually does:** after each loss it runs `stake += |last loss| × 1.071`. The next stake is therefore about **2.07 times** the previous one, which is an uncapped martingale. A loss larger than "Max Loss Amount" only resets the stake. The bot stops only when it reaches the expected profit, and it has **no session stop-loss**.
 - **What that means:** with a 1,000 balance and a base stake of 1, nine consecutive losses commit about 65% of the balance. In 500 contracts at a 95.4% payout and a 50% win rate, the simulated ruin probability is about 39%. You can reproduce this with `orstac-agent ruin --balance 1000 --stake 1 --multiplier 2.071 --payout 0.954 --contracts 500`.
 - **If you study or run it:** add a session stop-loss, cap the progression steps, and test it on a demo account only.
-
----
-**Safety note:** no bot here is safe by default. Test on a **demo** account first, read the logic before running anything, and never risk money you cannot afford to lose.
