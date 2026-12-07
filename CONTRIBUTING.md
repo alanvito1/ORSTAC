@@ -12,18 +12,13 @@ For every bot you submit or update, please provide the following information:
 
 1.  **Operation Timeframe**: What is the recommended timeframe for this bot? (e.g., 1-tick, 1-minute, 5-minutes).
 2.  **Market Configuration**: Which market is this bot configured for? (e.g., Volatility 100 (1s) Index, Forex EUR/USD, etc.).
-3.  **Configurable Variables**: List the variables that users can or should adjust (e.g., Stake, Target Profit, Stop Loss, Martingale Multiplier).
+3.  **Configurable Variables**: List the variables that a person can change (for example stake, stop loss, and take profit).
 4.  **Strategy Details**: A brief explanation of the logic behind the bot.
-5.  **Best Configuration**: What are the "sweet spot" settings for optimal performance based on your tests?
+5.  **What you tested**: The settings you tried on a demo account, and how large the sample was. Do not describe them as a best or profitable setup.
 
-### AI-Powered Development
+### Reading a bot with an assistant
 
-We strongly encourage the use of Artificial Intelligence in developing and optimizing trading bots. 
-
-> [!IMPORTANT]
-> **Check out our [AI Contributing Guide](AI_CONTRIBUTING.md) to learn how to leverage AI for your trading scripts.**
-
-In today's fast-paced market, those who don't embrace AI will be left behind. Use it to analyze patterns, optimize parameters, and write better logic!
+An assistant can help you describe the blocks. It cannot promise a result. Run `orstac-agent explain` on the file and paste the grade in the pull request. See the [AI contributing guide](AI_CONTRIBUTING.md). ORSTAC does not recommend raising the stake after a loss.
 
 ## Submission Process
 

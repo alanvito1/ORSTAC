@@ -8,8 +8,9 @@ pytest.importorskip("mcp")
 from orstac_agent.mcp_server import server  # noqa: E402
 
 EXPECTED_TOOLS = {
-    "orstac_premises", "audit_bot_xml", "audit_repository_bot", "risk_break_even",
-    "risk_position_size", "risk_progression", "market_symbols", "market_quote", "market_tick_analysis",
+    "orstac_premises", "explain_bot_xml", "explain_repository_bot", "audit_bot_xml", "audit_repository_bot",
+    "risk_break_even", "risk_position_size", "risk_progression", "market_symbols", "market_quote",
+    "market_tick_analysis",
 }
 
 
@@ -45,6 +46,22 @@ def test_audit_repository_bot_and_traversal_guard():
     for bad in ("../../Windows/win.ini", "orstac-agent/pyproject.toml"):
         with pytest.raises(Exception):
             _payload(_call("audit_repository_bot", {"relative_path": bad}))
+
+
+def test_explain_repository_bot_is_plain_language_and_stays_inside_the_repo():
+    res = _payload(_call("explain_repository_bot", {"relative_path": "champions/Rise-Fall - Consistent - Trends.xml"}))
+    assert res["grade"] == "D" and res["parsed"] is True
+    assert "Grade D." in res["report"]
+    assert "File: champions/Rise-Fall - Consistent - Trends.xml" in res["report"]
+    assert "bot.orstac.com" in res["report"]
+    assert "/agent/" not in res["report"]
+    assert res["audit"]["risk_grade"] == "D"
+    pasted = _payload(_call("explain_bot_xml", {"xml": "<xml><block"}))
+    assert pasted["parsed"] is False
+    assert "could not be read" in pasted["report"].lower()
+    for bad in ("../../Windows/win.ini", "orstac-agent/pyproject.toml"):
+        with pytest.raises(Exception):
+            _payload(_call("explain_repository_bot", {"relative_path": bad}))
 
 
 def test_risk_tools():

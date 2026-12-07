@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-ORSTAC is a content repository, not an application: ~3,360 open-source Deriv DBot trading bots (Blockly XML), trading PDFs/spreadsheets, a static landing page, and a self-hosted AI agent stack. There is no build, lint, or test tooling and no package manager.
+ORSTAC is a content repository, not an application: ~3,360 open-source Deriv DBot trading bots (Blockly XML), trading PDFs/spreadsheets, a static landing page, and a read-only audit toolkit (`orstac-agent`). There is no build, lint, or test tooling at the repo root and no package manager. The toolkit's own tests live in `orstac-agent/`.
 
 ## Layout and how the pieces connect
 
@@ -35,9 +35,9 @@ orstac-agent audit-repo ../Bots_XML    # aggregate audit (regenerate knowledge/r
 orstac-mcp                       # MCP server over stdio
 ```
 
-- `src/orstac_agent/`: `risk.py` (break-even, position size, exact losing-streak probability, seeded Monte Carlo), `xml_audit.py` (heuristic static audit: progression = stake multiplied / increased by a multiple of the loss / step tables / Soros, inside `after_purchase` and procedures; session loss limit = comparison on `total_profit` or a session variable, not on the last contract), `stats.py` (digit chi-square, runs test, autocorrelation), `deriv_api.py` (public endpoint `wss://api.derivws.com/trading/v1/options/ws/public`; `proposal` needs `underlying_symbol`; trading/auth calls are refused), `mcp_server.py` (MCP SDK 2.x `MCPServer`; repository paths are confined to the repo root), `premises.py`.
-- Auditor changes must be checked against hand-inspected bots: the champions' tests in `tests/test_xml_audit.py` encode verified results (Candlestick v2 = Soros/B, safe profit pro = capped martingale/C, Rise-Fall = martingale without stop/D).
-- `docker-compose.yml`, `init-db.sql`, `n8n_workflows/` are an earlier, non-functional n8n experiment (wrong node types, no connections, retired models); see the README before touching them.
+- `src/orstac_agent/`: `risk.py` (break-even, position size, exact losing-streak probability, seeded Monte Carlo), `xml_audit.py` (heuristic static audit: progression = stake multiplied / increased by a multiple of the loss / step tables / Soros, inside `after_purchase` and procedures; session loss limit = comparison on `total_profit` or a session variable, not on the last contract), `explain.py` (plain-language A–D report used by `orstac-agent explain` and the MCP tools `explain_bot_xml` / `explain_repository_bot`), `stats.py` (digit chi-square, runs test, autocorrelation), `deriv_api.py` (public endpoint `wss://api.derivws.com/trading/v1/options/ws/public`; `proposal` needs `underlying_symbol`; trading/auth calls are refused), `mcp_server.py` (MCP SDK 2.x `MCPServer`; repository paths are confined to the repo root), `premises.py`.
+- Auditor changes must be checked against hand-inspected bots: the champions' tests in `tests/test_xml_audit.py` encode verified results (Candlestick v2 = Soros/B, safe profit pro = capped martingale/C, Rise-Fall = martingale without stop/D). The plain-language report is covered by `tests/test_explain.py`.
+- An n8n "cognitive agent" (`docker-compose.yml`, `init-db.sql`, `n8n_workflows/`) was removed. It never ran (invalid node types, retired models, a Windows `dir` inside the ingest step). Do not recreate it. `knowledge/` is reference notes, not a live assistant.
 - `knowledge/`: RAG material plus the generated audit (`repo_audit_2026-11.csv`, `repo_audit_summary_2026-11.json`). `bot_catalog_raw.json` comes from an older parser that under-counts martingale.
 
 ## Conventions

@@ -1,7 +1,9 @@
 # ORSTAC Agent
 
 Open-source, **read-only** risk and validation toolkit for Deriv trading bots, built by the ORSTAC community.
-You can use it in three ways: as a **command-line tool**, as a **Python library**, or as an **MCP server** that gives any AI assistant (Claude, ChatGPT, n8n, Cursor, and others) the same tools.
+You can use it in three ways: as a **command-line tool**, as a **Python library**, or as an **MCP server** that gives any AI assistant (Claude, ChatGPT, Cursor, and others) the same tools.
+
+New here? Read [USAGE.md](USAGE.md). The command most people want is `orstac-agent explain path/to/bot.xml`: a plain-language grade from A to D.
 
 It does three things:
 
@@ -41,7 +43,10 @@ pip install -e ".[dev]"        # + tests
 ## Command line
 
 ```bash
-# Audit one bot
+# Plain-language grade: what it trades, how the stake changes, A to D
+orstac-agent explain "../champions/Rise-Fall - Consistent - Trends.xml"
+
+# Same check as JSON, for scripts
 orstac-agent audit "../champions/safe profit pro.xml"
 
 # Audit a whole folder and get the aggregate picture
@@ -86,12 +91,12 @@ Claude Desktop / Claude Code configuration:
 }
 ```
 
-In n8n, add an **MCP Client Tool** node to an AI Agent and point it at the same command (or run it behind an MCP gateway).
-
 | Tool | What it does |
 |---|---|
 | `orstac_premises` | The rules every answer must follow |
-| `audit_bot_xml` | Audit a bot from its XML text |
+| `explain_bot_xml` | Plain-language grade A–D for pasted XML. Use this when someone asks if a bot is safe |
+| `explain_repository_bot` | The same report for a file inside this repository |
+| `audit_bot_xml` | Audit a bot from its XML text (JSON) |
 | `audit_repository_bot` | Audit a bot by its path inside this repository (paths outside the repository are refused) |
 | `risk_break_even` | Break-even win rate for a payout |
 | `risk_position_size` | Stake under the 1% rule (capped at 2%) |
@@ -171,7 +176,7 @@ pytest -q                     # offline tests
 ORSTAC_LIVE=1 pytest -q       # also calls the public Deriv API
 ```
 
-The test suite checks the exact streak probabilities against brute-force simulation, the simulations against analytical expectancy, the audit on synthetic and real bots, the refusal of trading calls, and MCP path-traversal protection.
+The test suite checks the exact streak probabilities against brute-force simulation, the simulations against analytical expectancy, the audit on synthetic and real bots, the plain-language report, the refusal of trading calls, and MCP path-traversal protection.
 
 ## Deriv API notes
 
@@ -179,16 +184,11 @@ The test suite checks the exact streak probabilities against brute-force simulat
 - `proposal` requires `underlying_symbol`. The legacy `symbol` field is rejected.
 - Documentation: <https://developers.deriv.com/>. Rate limits: <https://developers.deriv.com/docs/limits/>.
 
-## Experimental: n8n + pgvector stack
+## There is no hosted chat agent
 
-`docker-compose.yml`, `init-db.sql` and `n8n_workflows/` contain an earlier experiment: an n8n chat agent with a pgvector knowledge base. **It is not functional as published.** The workflow exports have these known problems:
+An earlier n8n project lived in this folder: a Docker Compose file, a Postgres vector database, and three workflow exports named as a "cognitive agent". Those files were removed. They did not run. The workflow exports use node types current n8n does not provide, they name retired models, and the ingest step calls a Windows `dir` command. Publishing them invited people to start a stack that never started.
 
-- They use node types that do not exist in current n8n (for example `n8n-nodes-base.agent` instead of `@n8n/n8n-nodes-langchain.agent`).
-- The nodes have no connections between them.
-- They reference the retired `gemini-1.5-*` models.
-- The ingestion workflow lists files with a Windows `dir` command inside a Linux container and never computes embeddings.
-
-To use n8n, build a new AI Agent workflow in the n8n UI and connect it to the ORSTAC MCP server above. The `knowledge/` folder can still serve as RAG source material.
+The working tool is the auditor above. Connect `orstac-mcp` to your own assistant, or run `orstac-agent explain`. Files in `knowledge/` are reference notes, not a live assistant. To try a strategy in the browser, use [ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=agent&utm_campaign=orstac&utm_content=explain) on a demo account.
 
 ## License
 

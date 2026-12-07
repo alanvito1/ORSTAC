@@ -4,4 +4,4 @@ Read-only by design: it audits bots, computes risk, and reads public market data
 It never places trades.
 """
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
