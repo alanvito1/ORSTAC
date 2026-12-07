@@ -273,10 +273,9 @@ def _next_steps() -> str:
         "and you sign in on Deriv's own page. ORSTAC never sees your password:",
         RUNNER_URL,
         "",
-        "Need an account to load a bot? A free Deriv account includes a demo account with virtual funds:",
+        "Need an account to load a bot? Open a free Deriv demo account. A demo account with virtual funds is included:",
         DEMO_URL,
-        "ORSTAC may earn a commission if you open an account through this link, at no extra cost to you. "
-        "Trading services are provided by Deriv.",
+        "(affiliate link; ORSTAC may earn a commission at no extra cost to you)",
         "",
         "Nothing here is financial advice or a promise of profit. You can lose the stake.",
     ])

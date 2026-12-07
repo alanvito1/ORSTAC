@@ -1,8 +1,16 @@
-# ORSTAC Champions
+# Hand-audited examples (formerly "ORSTAC Champions")
+
+**Read the grade before you download.** These three files are hand-checked examples, not a performance ranking. None is grade A. Test on a demo account.
+
+[Test in ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=grades) · [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=demo) (affiliate link; ORSTAC may earn a commission at no extra cost to you) · [All bot files](https://github.com/alanvito1/ORSTAC/tree/master/Bots_XML)
+
+The Runner home is the stable start. The same site includes a Lab catalog you can open without logging in, a Lab check before a session, and [Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=champions&utm_campaign=orstac&utm_content=connect).
+
+> **Risk warning.** Trading involves risk and you can lose your entire stake. Never trade with money you cannot afford to lose. Nothing here is financial advice or a promise of profit.
 
 A curated selection of community bots for Deriv Bot (DBot). Each one is described with its logic and its audited risk profile.
 
-> **Audit update (November 2026).** All champions were re-checked with the open-source [ORSTAC Agent](../orstac-agent/) static auditor and by reading their blocks by hand. Earlier descriptions called one bot a "conservative bankroll manager" and described another as fixed-stake. **Both descriptions were wrong:** all three champions change the stake after a result. The descriptions below are corrected. None of the three reaches grade A (no progression plus a session stop). The selection will be reviewed.
+> **Audit update (November 2026).** All champions were re-checked with the open-source [ORSTAC Agent](https://github.com/alanvito1/ORSTAC/tree/master/orstac-agent) static auditor and by reading their blocks by hand. Earlier descriptions called one bot a "conservative bankroll manager" and described another as fixed-stake. **Both descriptions were wrong:** all three champions change the stake after a result. The descriptions below are corrected. None of the three reaches grade A (no progression plus a session stop). The selection will be reviewed.
 
 | Bot | Contract | Stake after a result | Session stop-loss | Profit target | Risk grade |
 |---|---|---|---|---|---|
@@ -32,6 +40,3 @@ Reproduce the audit with `orstac-agent audit "champions/<file>.xml"`.
 - **What it actually does:** after each loss it runs `stake += |last loss| × 1.071`. The next stake is therefore about **2.07 times** the previous one, which is an uncapped martingale. A loss larger than "Max Loss Amount" only resets the stake. The bot stops only when it reaches the expected profit, and it has **no session stop-loss**.
 - **What that means:** with a 1,000 balance and a base stake of 1, nine consecutive losses commit about 65% of the balance. In 500 contracts at a 95.4% payout and a 50% win rate, the simulated ruin probability is about 39%. You can reproduce this with `orstac-agent ruin --balance 1000 --stake 1 --multiplier 2.071 --payout 0.954 --contracts 500`.
 - **If you study or run it:** add a session stop-loss, cap the progression steps, and test it on a demo account only.
-
----
-**Safety note:** no bot here is safe by default. Test on a **demo** account first, read the logic before running anything, and never risk money you cannot afford to lose.

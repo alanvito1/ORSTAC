@@ -83,9 +83,9 @@ Test on a demo account before any real stake. Do not deposit in order to try thi
 Open the strategy in the browser with ORSTAC Runner. The first contracts stay on a demo account, and you sign in on Deriv's own page. ORSTAC never sees your password:
 https://bot.orstac.com/?utm_source=github&utm_medium=agent&utm_campaign=orstac&utm_content=explain
 
-Need an account to load a bot? A free Deriv account includes a demo account with virtual funds:
+Need an account to load a bot? Open a free Deriv demo account. A demo account with virtual funds is included:
 https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=agent&utm_campaign=orstac&utm_content=demo
-ORSTAC may earn a commission if you open an account through this link, at no extra cost to you. Trading services are provided by Deriv.
+(affiliate link; ORSTAC may earn a commission at no extra cost to you)
 
 Nothing here is financial advice or a promise of profit. You can lose the stake.
 ```
@@ -115,6 +115,6 @@ A Telegram command is not part of this tool. Paste a report into a chat yourself
 After you have read the grade, test in the browser. Do not deposit in order to try a file.
 
 - [ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=agent&utm_campaign=orstac&utm_content=explain) starts on a demo account. You sign in on Deriv's own page.
-- [Open a free Deriv account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=agent&utm_campaign=orstac&utm_content=demo) if you need one. A demo account with virtual funds is included. This is an affiliate link. ORSTAC may earn a commission at no extra cost to you.
+- [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=agent&utm_campaign=orstac&utm_content=demo) (affiliate link; ORSTAC may earn a commission at no extra cost to you) if you need one. A demo account with virtual funds is included.
 
 > **Risk warning.** Trading involves risk and you can lose your stake. Nothing here is financial advice or a promise of profit. ORSTAC does not hold funds and does not trade for you. Services are provided by Deriv.
