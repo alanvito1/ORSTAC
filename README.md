@@ -44,9 +44,9 @@ The Runner home is always a valid start. On the same site:
 
 - **Lab catalog.** Strategies that passed a fixed check: flat stake, a session stop, and a lower house edge, each with its Lab score. The catalog can be opened without logging in.
 - **Lab check.** A read of the session before you start: how often a run hits the stop, and what the stake path costs. The check does not promise a result.
-- **[Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=connect).** An MCP server so your own assistant can draft a strategy and open it in the Runner.
+- **Connect your AI.** An MCP server so your own assistant can draft a strategy and open it in the Runner. This page is not published yet.
 
-If the logged-out catalog, the Lab check, or `/connect` is not published yet, use the [Runner home](https://bot.orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=runner) and a demo account. The same links open those pages once they are up.
+If the logged-out catalog or the Lab check is not on the page you opened, use the [Runner home](https://bot.orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=runner) and a demo account.
 
 To load a file in Deriv Bot instead: download the XML, import it, check the stake and whether the bot stops by itself, and run it on a demo account. A Deriv account is required for that. [Open a free demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=demo) only when you are ready to load a file.
 
@@ -56,7 +56,7 @@ No strategy removes the house edge on synthetic indices. The Runner is there to 
 
 The [ORSTAC Agent](orstac-agent/README.md) is read-only. It reports the market, the contract, how the stake changes after a loss, whether a session loss limit is present, and a grade from A to D. It also computes break-even win rate, position size, and the probability of a losing streak. It never places a trade and never asks for an API token.
 
-Use it from the terminal, as a Python library, or as a local MCP server (`orstac-mcp`) for your own assistant. That local server audits and calculates. It is separate from [Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=connect) on the Runner, which is how a drafted strategy is opened in the browser.
+Use it from the terminal, as a Python library, or as a local MCP server (`orstac-mcp`) for your own assistant. That local server audits and calculates. It is separate from Connect your AI on the Runner, which is how a drafted strategy will be opened in the browser. That page is not published yet.
 
 ## What is in this repository
 
@@ -78,7 +78,7 @@ A new bot belongs in `Bots_XML/<first character>/`. In the pull request, name th
 ## Links
 
 - [ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=links) — test in the browser
-- [Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=connect) — MCP on the Runner
+- [Connect your AI](https://bot.orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=connect) — MCP on the Runner (not published yet; opens the Runner home)
 - [orstac.com](https://orstac.com/?utm_source=github&utm_medium=readme&utm_campaign=orstac&utm_content=site)
 - [File index](docs/ROBOTS_INDEX.md)
 - [Telegram community](https://t.me/superbinarybots)

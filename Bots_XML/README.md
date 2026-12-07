@@ -6,7 +6,7 @@ Read the risk grade before you download a file. Test on a demo account. Nothing 
 
 [Test in ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=folder&utm_campaign=orstac&utm_content=bots-folder) · [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=folder&utm_campaign=orstac&utm_content=demo) · [Hand-audited examples](../champions/README.md) · [File index](../docs/ROBOTS_INDEX.md)
 
-The [Runner](https://bot.orstac.com/?utm_source=github&utm_medium=folder&utm_campaign=orstac&utm_content=bots-folder) is the browser place to test a strategy on your own Deriv account. The home page is the stable start (demo first; ORSTAC never sees your password). The same site includes a Lab catalog you can open without logging in, a Lab check you can read before a session, and [Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=folder&utm_campaign=orstac&utm_content=connect) (an MCP server so your own assistant can draft a strategy and open it in the Runner). If one of those paths is not published yet, use the Runner home.
+The [Runner](https://bot.orstac.com/?utm_source=github&utm_medium=folder&utm_campaign=orstac&utm_content=bots-folder) is the browser place to test a strategy on your own Deriv account. The home page is the stable start (demo first; ORSTAC never sees your password). The same site includes a Lab catalog you can open without logging in and a Lab check you can read before a session. Connect your AI, an MCP server so your own assistant can draft a strategy and open it in the Runner, is not published yet.
 
 ## Risk grades
 
@@ -19,7 +19,7 @@ The [ORSTAC Agent](../orstac-agent/README.md) grades a file from its blocks. It 
 | **C** | Martingale-style progression, or no session loss limit |
 | **D** | Martingale-style progression and no session loss limit |
 
-ORSTAC does not recommend martingale. A grade is a description of the file, not a forecast. Most files in this tree raise the stake after a loss. Start from grade and from the [hand-audited examples](../champions/README.md) (grades B, C, and D — none is grade A), not from the first name in a folder.
+ORSTAC does not recommend martingale. A grade is a description of the file, not a forecast. Most files in this tree raise the stake after a loss. Start from the grade and from the [hand-audited examples](../champions/README.md) (grades B, C, and D — none is grade A), not from the first name in a folder.
 
 ## Test on a demo account
 

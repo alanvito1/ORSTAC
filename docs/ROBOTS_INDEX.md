@@ -6,7 +6,7 @@ Generated on: 2026-04-23 20:23:15
 
 [Test in ORSTAC Runner](https://bot.orstac.com/?utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=index) · [Open a free Deriv demo account](https://t.deriv.link?t=HBNVQ55CN68H&utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=demo) · [Bot folders](../Bots_XML/)
 
-The [Runner home](https://bot.orstac.com/?utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=index) is the stable place to test in the browser (demo first). The same site includes a logged-out Lab catalog, a Lab check before a session, and [Connect your AI](https://bot.orstac.com/connect?utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=connect). If a path is not published yet, use the Runner home.
+The [Runner home](https://bot.orstac.com/?utm_source=github&utm_medium=index&utm_campaign=orstac&utm_content=index) is the stable place to test in the browser (demo first). The same site includes a logged-out Lab catalog and a Lab check before a session. Connect your AI is not published yet, so use the Runner home.
 
 > **Risk warning.** Trading involves risk and you can lose your stake. Nothing here is financial advice or a promise of profit. ORSTAC does not hold funds. The Deriv link is an affiliate link (no extra cost to you). Payouts on ORSTAC Runner include a 1% fee.
 
@@ -426,7 +426,7 @@ These three files were read by hand. The grades and the corrections are in the [
 - [® Bot FlaviBot 3.0 .xml](../Bots_XML/B/®%20Bot%20FlaviBot%203.0%20.xml)
 - [✔️  BOT KADU ©️®️™️ 🔵.xml](../Bots_XML/B/✔️%20%20BOT%20KADU%20©️®️™️%20🔵.xml)
 - [b 4i.xml](../Bots_XML/B/b%204i.xml)
-- [B O T - ($1.00))))).xml](../Bots_XML/B/B%20O%20T%20-%20(%241.00))))).xml)
+- [B O T - ($1.00))))).xml](<../Bots_XML/B/B%20O%20T%20-%20(%241.00))))).xml>)
 - [B.BOLINGER USD_JPY.xml](../Bots_XML/B/B.BOLINGER%20USD_JPY.xml)
 - [B.BOLINGER.xml](../Bots_XML/B/B.BOLINGER.xml)
 - [B0T_Differs_©_Developed_by_Ferrari_🕵🕵🕵.xml](../Bots_XML/B/B0T_Differs_©_Developed_by_Ferrari_🕵🕵🕵.xml)
@@ -924,7 +924,7 @@ These three files were read by hand. The grades and the corrections are in the [
 - [BOT COLIBRI.xml](../Bots_XML/B/BOT%20COLIBRI.xml)
 - [Bot com 12 horarios programados para preencher (Bloco Matematico) (1).xml](../Bots_XML/B/Bot%20com%2012%20horarios%20programados%20para%20preencher%20(Bloco%20Matematico)%20(1).xml)
 - [Bot com 12 horarios programados para preencher (Bloco Matematico).xml](../Bots_XML/B/Bot%20com%2012%20horarios%20programados%20para%20preencher%20(Bloco%20Matematico).xml)
-- [Bot com indicador Bandas de Bollinger co).xml](../Bots_XML/B/Bot%20com%20indicador%20Bandas%20de%20Bollinger%20co).xml)
+- [Bot com indicador Bandas de Bollinger co).xml](<../Bots_XML/B/Bot%20com%20indicador%20Bandas%20de%20Bollinger%20co).xml>)
 - [bot com perdas estranhas OTIMO.xml](../Bots_XML/B/bot%20com%20perdas%20estranhas%20OTIMO.xml)
 - [Bot Combina - atak cardiaco 2.0.1.xml](../Bots_XML/B/Bot%20Combina%20-%20atak%20cardiaco%202.0.1.xml)
 - [BOT CONSTRUINDO.xml](../Bots_XML/B/BOT%20CONSTRUINDO.xml)
@@ -2410,7 +2410,7 @@ These three files were read by hand. The grades and the corrections are in the [
 - [nến-xanh.xml](../Bots_XML/N/nến-xanh.xml)
 - [New bot 2019 (1).xml](../Bots_XML/N/New%20bot%202019%20(1).xml)
 - [new bot 2019.xml](../Bots_XML/N/new%20bot%202019.xml)
-- [New Dollar Printer Bot.VXY(@$ Stake List.xml](../Bots_XML/N/New%20Dollar%20Printer%20Bot.VXY(@%24%20Stake%20List.xml)
+- [New Dollar Printer Bot.VXY(@$ Stake List.xml](<../Bots_XML/N/New%20Dollar%20Printer%20Bot.VXY(@%24%20Stake%20List.xml>)
 - [New Dollar Printer Bot.VXY(@$).xml](../Bots_XML/N/New%20Dollar%20Printer%20Bot.VXY(@%24).xml)
 - [New Drilling.xml](../Bots_XML/N/New%20Drilling.xml)
 - [new infinity.xml](../Bots_XML/N/new%20infinity.xml)
@@ -3166,7 +3166,7 @@ These three files were read by hand. The grades and the corrections are in the [
 - [Tjotinha v.2.xml](../Bots_XML/T/Tjotinha%20v.2.xml)
 - [TNT Binary-Bot.xml](../Bots_XML/T/TNT%20Binary-Bot.xml)
 - [TNT-Marti 12 [Follow].xml](../Bots_XML/T/TNT-Marti%2012%20[Follow].xml)
-- [TOCA Estilo muda de estrategia quando necessário Estilo Misto ).xml](../Bots_XML/T/TOCA%20Estilo%20muda%20de%20estrategia%20quando%20necessário%20Estilo%20Misto%20).xml)
+- [TOCA Estilo muda de estrategia quando necessário Estilo Misto ).xml](<../Bots_XML/T/TOCA%20Estilo%20muda%20de%20estrategia%20quando%20necessário%20Estilo%20Misto%20).xml>)
 - [todo poderoso L7.xml](../Bots_XML/T/todo%20poderoso%20L7.xml)
 - [TOP - 2xTENDENCIA E 2xRSI.xml](../Bots_XML/T/TOP%20-%202xTENDENCIA%20E%202xRSI.xml)
 - [TOP - TENDENCIA E RSI.xml](../Bots_XML/T/TOP%20-%20TENDENCIA%20E%20RSI.xml)

@@ -35,15 +35,23 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build site (only what the page uses)
         # The full repo is ~500 MB (bot XMLs + PDFs) and made deploys time out.
-        # Bots stay on GitHub. docs/ROBOTS_INDEX.md is not copied: its relative
-        # links point at Bots_XML and 404 on Pages. The landing page links to
-        # the index on GitHub instead.
+        # Bots stay on GitHub. The full docs/ROBOTS_INDEX.md is not copied: its
+        # relative links point at Bots_XML and 404 on Pages. A short stub keeps
+        # the old URL and the README link from 404ing. The landing page links
+        # to the full index on GitHub.
         run: |
-          mkdir -p _site/champions
+          mkdir -p _site/docs _site/champions
           cp index.html robots.txt ai-catalog.json .nojekyll README.md LICENSE _site/
           cp .github/social-preview.png _site/social-preview.png
           cp -r .well-known _site/
           cp champions/README.md _site/champions/
+          cat > _site/docs/ROBOTS_INDEX.md << 'EOF'
+          # Robot index
+
+          The full file index is on GitHub, where each XML link resolves.
+
+          [Open the index on GitHub](https://github.com/alanvito1/ORSTAC/blob/master/docs/ROBOTS_INDEX.md)
+          EOF
           du -sh _site
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
