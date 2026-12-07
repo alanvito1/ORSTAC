@@ -1,6 +1,10 @@
 # 🤖 Structural Mapping and Bot Archetypes (Deriv DBot XML) - ORSTAC
 
-This document serves as the RAG (Retrieval-Augmented Generation) knowledge base for the **ORSTAC AI Cognitive Agent**. It categorizes, analyzes, and maps the **3,360 trading robots** in XML format (Google Blockly) contained in the repository. This enables the cognitive agent to perform semantic searches, parse block code structures, and recommend appropriate trading configurations to users.
+These notes describe how the XML files in this repository are spread across markets and contract types. They are reference notes. They are not a running agent, and they do not recommend a configuration.
+
+There is no separate cognitive agent. The tool that reads one file and grades it is the ORSTAC Agent (`orstac-agent explain`). See [USAGE.md](../USAGE.md).
+
+ORSTAC does not recommend raising the stake after a loss. A count of how many files do that is a description of the folder, not advice to copy the pattern.
 
 ---
 

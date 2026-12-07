@@ -1,6 +1,10 @@
-# ORSTAC Blog Quantitative Insights & Trading Rules
+# Archived notes from older ORSTAC blog articles
 
-This document consolidates key quantitative strategies, mathematical frameworks, risk parameters, and AI prompting models extracted from the ORSTAC blog articles. This data serves as a core knowledge base for the ORSTAC AI Agent's RAG system.
+These are extracts kept for reference. They are not a running agent, not a chatbot knowledge base, and not instructions to trade.
+
+ORSTAC does not recommend raising the stake after a loss. Where an extract below discusses that pattern, treat it as a historical quote, not as advice. Do not route model output to a broker from these notes. The ORSTAC Agent never places a trade.
+
+For a file you already have, run `orstac-agent explain`. See [USAGE.md](../USAGE.md). Test on a demo account.
 
 ---
 
@@ -13,7 +17,7 @@ This document consolidates key quantitative strategies, mathematical frameworks,
   - $\mu$: Long-term mean.
   - $\sigma$: Volatility.
   - $dW_t$: Wiener process.
-- **Rule:** Estimate parameters on a rolling 60-minute window. If the price deviates $> 2\sigma$ from the long-term mean $\mu$, tighten the trailing stop (e.g., from 1.5% down to 0.5%) to guarantee profit-lock before a flash crash or regime reversal.
+- **Rule, as the old article stated it:** Estimate parameters on a rolling 60-minute window. If the price deviates $> 2\sigma$ from the long-term mean $\mu$, tighten the trailing stop (for example from 1.5% to 0.5%). The article called this a profit lock. It is not. A stop does not promise a gain.
 
 ### Fractal Profit Targets (MMAR)
 - **Concept:** Leverages Benoit Mandelbrot's Multifractal Model of Asset Returns to capture gains proportionate to fractal scaling laws.
@@ -31,9 +35,9 @@ This document consolidates key quantitative strategies, mathematical frameworks,
   - **Streak Penalty:** $P_{loss}(k) = (1-p)^k$ (probability of $k$ consecutive losses given win rate $p$). Shrink Kelly size proportionally as consecutive losses grow.
   - **Volatility Scaler:** $1 / (1 + \sigma_{garch})$, reducing exposure right before predicted volatility spikes.
 
-### Martingale Warning
-- **Concept:** Double-down Martingale systems lead to eventual ruin in real-world finite-capital environments.
-- **Rule:** Strict loss limits are mandatory. Martingale-like increments should only be used inside a highly constrained, short-term risk budget on assets with statistically verified positive expectancy.
+### Martingale warning
+- **Concept:** Doubling the stake after a loss leads to ruin with a finite balance.
+- **ORSTAC rule:** do not use this pattern. The older article suggested keeping any such increase inside a short risk budget. That is not the current guidance. A cap does not make the pattern a recommendation.
 
 ---
 
@@ -50,4 +54,4 @@ This document consolidates key quantitative strategies, mathematical frameworks,
 
 ### Sentiment Analysis Prompting
 - **Concept:** Use prompt-engineered LLM agents to convert unstructured feeds (news, social media, earnings transcripts) into numeric sentiment scores from -1.00 (extremely bearish) to +1.00 (extremely bullish).
-- **Automation Pipeline:** Integrate news RSS APIs with n8n/Node-RED to call LLMs every 5 seconds. Parse the returned JSON object containing entities, sentiment, and confidence indicators, then route signals directly to CCXT or Deriv APIs.
+- **What the old article described:** a pipeline that scored news and sent the score to a broker API. ORSTAC does not do that. Do not connect a model to a trading API from these notes. The ORSTAC Agent never places a trade.

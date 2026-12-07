@@ -1,4 +1,4 @@
-"""ORSTAC MCP server: exposes the toolkit to AI assistants (Claude, ChatGPT, n8n, any MCP client).
+"""ORSTAC MCP server: exposes the toolkit to AI assistants (Claude, ChatGPT, Cursor, any MCP client).
 
 Run:  orstac-mcp            (stdio transport)
 All tools are read-only. No tool can place a trade or access an account.
@@ -14,6 +14,7 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from . import risk, stats
 from .deriv_api import DerivPublicClient
+from .explain import explain_audit
 from .premises import PREMISES, premises_text
 from .xml_audit import audit_file, audit_xml
 
@@ -23,15 +24,45 @@ INSTRUCTIONS = f"""You are using the ORSTAC toolkit for Deriv trading bots. It i
 computes risk and reads public market data. It never trades.
 Always follow the ORSTAC premises when you answer:
 {premises_text()}
-Report sample sizes and limitations with every number. Never promise profit."""
+Report sample sizes and limitations with every number. Never promise profit.
+When someone asks if a bot is safe, call explain_bot_xml or explain_repository_bot and relay that report.
+Do not soften a grade D or a martingale finding. A grade is not a forecast."""
 
-server = MCPServer(name="orstac", instructions=INSTRUCTIONS, version="2.0.0")
+server = MCPServer(name="orstac", instructions=INSTRUCTIONS, version="2.1.0")
 
 
 @server.tool()
 def orstac_premises() -> list[dict]:
     """The ORSTAC risk premises that every answer must respect."""
     return PREMISES
+
+
+def _explain_payload(audit) -> dict:
+    return {
+        "report": explain_audit(audit),
+        "grade": audit.risk_grade,
+        "parsed": audit.parsed,
+        "audit": audit.to_dict(),
+    }
+
+
+@server.tool()
+def explain_bot_xml(xml: str) -> dict:
+    """Plain-language safety report for a Deriv Bot XML: grade A-D, what it trades, how the stake changes, and whether it stops. Read-only. Not a forecast and not a promise of profit."""
+    return _explain_payload(audit_xml(xml))
+
+
+@server.tool()
+def explain_repository_bot(relative_path: str) -> dict:
+    """Plain-language safety report for a bot inside this repository, e.g. 'champions/safe profit pro.xml'. Paths outside the repository are refused."""
+    target = (REPO_ROOT / relative_path).resolve()
+    if REPO_ROOT not in target.parents or target.suffix.lower() != ".xml":
+        raise ToolError("Path must point to an .xml file inside the ORSTAC repository.")
+    if not target.exists():
+        raise ToolError(f"File not found in the repository: {relative_path}")
+    audit = audit_file(target)
+    audit.file = str(target.relative_to(REPO_ROOT)).replace("\\", "/")
+    return _explain_payload(audit)
 
 
 @server.tool()

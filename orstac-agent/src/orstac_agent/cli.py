@@ -1,6 +1,7 @@
 """Command line interface: `orstac-agent <command>`.
 
 Examples
+  orstac-agent explain "champions/safe profit pro.xml"
   orstac-agent audit "champions/safe profit pro.xml"
   orstac-agent audit-repo Bots_XML --top 20
   orstac-agent ruin --balance 1000 --stake 1 --multiplier 2 --win-rate 0.5 --payout 0.95
@@ -18,11 +19,19 @@ from pathlib import Path
 
 from . import risk, stats
 from .deriv_api import DerivPublicClient, run
+from .explain import explain_file
 from .xml_audit import audit_file
 
 
 def _print(obj) -> None:
     print(json.dumps(obj, indent=2, ensure_ascii=True))
+
+
+def cmd_explain(args) -> None:
+    for i, p in enumerate(args.paths):
+        if i:
+            print("\n----\n")
+        print(explain_file(p), end="")
 
 
 def cmd_audit(args) -> None:
@@ -96,7 +105,11 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(prog="orstac-agent", description="ORSTAC read-only risk and validation toolkit for Deriv bots.")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    a = sub.add_parser("audit", help="audit one or more Deriv Bot XML files")
+    e = sub.add_parser("explain", help="plain-language grade (A-D) for one or more Deriv Bot XML files")
+    e.add_argument("paths", nargs="+")
+    e.set_defaults(func=cmd_explain)
+
+    a = sub.add_parser("audit", help="audit one or more Deriv Bot XML files (JSON)")
     a.add_argument("paths", nargs="+")
     a.set_defaults(func=cmd_audit)
 
